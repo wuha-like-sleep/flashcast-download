@@ -188,3 +188,9 @@
 发布、编辑或删除正式 Release 后，`Sync latest downloads and publish site` 自动读取最新正式版，生成同站点 `latest.json` 并部署页面。安装包仍由 GitHub Releases 提供，访客无需访问 GitHub API 即可获取下载链接。草稿和预发布不会成为下载目标。发布时应先上传完整安装包到草稿，再发布 Release。
 
 可在 Actions 中手动运行该流程重新同步。独立域名通过仓库 Pages 设置绑定，前端全部使用相对路径，无需改写下载页面。
+
+### 独立下载镜像
+
+在本地运行 `node scripts/sync-mirror.mjs ./mirror-next`，即可从最新正式 Release 生成供 `https://flashcast.by-wave.cn/` 使用的完整静态目录。每次使用新的输出目录。脚本核对每个文件的长度和 GitHub 发布记录中的 SHA-256。若有文件下载失败或校验失败，本次目录不会发布。
+
+静态首页直接链接本站的 `downloads/`，并保留 iPhone、iPad 的 App Store 入口。`latest.json` 同时包含发送端和接收端，保留旧客户端识别的 GitHub 地址，另列站内 `mirror_url` 与文件哈希。将安装包和页面上传到站点根目录，最后替换 `latest.json`。
