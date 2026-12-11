@@ -1,6 +1,6 @@
 # 隐私政策 · Privacy Policy
 
-更新日期：2026 年 11 月 14 日
+更新日期：2026 年 12 月 12 日
 
 闪投（FlashCast，以下简称"本软件"）包括电脑版、手机版（iOS、Android）、电视版和接收端系统。我们非常重视你的隐私，简单说：**投屏画面和声音只在局域网内传输，不上传到我们的服务器。**
 
@@ -19,6 +19,14 @@
 ## 本地网络权限
 
 本软件需要访问本地网络，用来查找同一网络中的接收端并与之连接。投屏通信只发生在你的设备和接收端之间。
+
+## 安全配对与本地网络
+
+在支持安全配对的版本中，投屏码用于在两端建立会话密钥。控制消息、画面和声音通过此会话加密传送。局域网发现和连接仍会向同网设备或网络管理员显示部分网络元数据，例如设备地址。旧版兼容连接的保护可能不同。
+
+## 下载网站与地区选择
+
+含下载入口的页面在自动选择时会向 flashcast.by-wave.cn 请求版本清单。镜像服务器会收到访问 IP，并可在本地按网络出口判断地区。页面按结果选择下载地址，手动选择只保存在当前浏览器标签页。GitHub 或镜像会收到下载请求的 IP、路径和时间。这些请求不包含投屏内容或投屏码。通过 GitHub 反馈会离开本站，公开问题对其他人可见。
 
 ## 版本检查
 
@@ -45,3 +53,7 @@
 ## English summary
 
 FlashCast has no accounts, ads, analytics or crash reporting. Screen content and enabled audio are sent directly over the local network to the selected receiver, without being stored or uploaded to our servers. Standard desktop and Android editions check GitHub for updates over HTTPS while idle. These requests do not include casting content, audio, pairing codes or device names; GitHub receives normal network metadata such as the source IP address and request time. Custom editions disable online update checks, and iOS/tvOS updates are handled through App Store or TestFlight. Settings remain on the device; desktop uninstallers preserve them for reinstallation. Questions: [info@by-wave.com](mailto:info@by-wave.com) or [GitHub Issues](https://github.com/wuha-like-sleep/flashcast-download/issues).
+
+On compatible versions, the cast code lets the two devices establish session keys. Control messages, video and audio are encrypted in that session. Discovery and connections still expose some network metadata, such as device addresses, to local devices or administrators. Older compatibility modes can provide different protection.
+
+In automatic mode pages with download links request a release manifest from flashcast.by-wave.cn. The mirror receives your IP and can look up your network exit region locally. The page uses that result to select a download URL. A manual choice is stored in the current browser tab. GitHub or the mirror receives the IP, path and time of a download request. These requests contain no cast content or code. Feedback opens GitHub, where public issues are visible to others.

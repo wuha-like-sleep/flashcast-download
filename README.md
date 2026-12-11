@@ -33,41 +33,9 @@
 
 ## 下载
 
-**当前版本 0.4.4** · [全部文件](https://github.com/wuha-like-sleep/flashcast-download/releases/tag/v0.4.4) · [SHA-256 校验](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/SHA256SUMS.txt)
+[公开版下载中心](https://wuha-like-sleep.github.io/flashcast-download/download.html)提供正式发布的手机与电脑发送端、Windows 接收端、Android TV 接收端和工控机安装镜像。页面自动同步公开发行文件，iPhone 和 iPad 通过 App Store 安装。
 
-> **0.4.4 与 0.4.3 兼容。** 建议两端都更新以获得完整优化；从更早版本升级时，请同时更新发送端和接收端。iPhone / iPad 的可用版本以 TestFlight 页面为准。
-
-### 接收端
-
-安装在**显示画面**的设备上：电视、会议室电脑、投影所连的电脑或专用投屏盒。
-
-| 设备 | 下载 | 选择建议 |
-| :-- | :-- | :-- |
-| **Windows** | [安装程序](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/FlashCast-Receiver-Setup-0.4.4-windows-x64.exe) · [免安装版](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/FlashCast-Receiver-0.4.4-windows-x64.zip) | 固定接收电脑推荐安装版，可设置名称与开机启动 |
-| **Android 电视 / 电视盒子** | [电视版 APK](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/FlashCast-TV-0.4.4-androidtv.apk) | Android TV 设备，通过 U 盘或电视助手安装 |
-| **工控机 / 迷你主机** | [系统镜像](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/FlashCast-Box-0.4.4-amd64.img.xz) | x86-64 专用接收盒，自带系统 · [安装指南](INSTALL-BOX.md) |
-| **Mac / Linux** | 使用下方的电脑版 | 打开后选择“作为接收端” |
-
-### 发送端
-
-安装在**分享画面**的电脑或手机上。桌面完整版也可作为接收端。
-
-| 设备 | 下载 | 说明 |
-| :-- | :-- | :-- |
-| **Windows 10 / 11** | [安装程序](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/FlashCast-Setup-0.4.4-windows-x64.exe) · [免安装版](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/FlashCast-0.4.4-windows-x64.zip) | 64 位，支持发送与接收 |
-| **Mac · Apple 芯片** | [下载 DMG](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/FlashCast-0.4.4-macos-arm64.dmg) | Apple M 系列 · 已签名并通过苹果公证 |
-| **Mac · Intel 芯片** | [下载 DMG](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/FlashCast-0.4.4-macos-x86_64.dmg) | Intel Mac · 已签名并通过苹果公证 |
-| **Ubuntu / Debian** | [下载 DEB](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/flashcast_0.4.4_amd64.deb) | 下载后使用系统软件安装器打开 |
-| **其他 Linux** | [下载压缩包](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/flashcast-0.4.4-linux-amd64.tar.gz) | 解压后运行 `bin/flashcast` |
-| **Android 手机** | [下载 APK](https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.4/FlashCast-0.4.4-android.apk) | Android 8.0 及以上 |
-| **iPhone / iPad** | [通过 TestFlight 安装](https://testflight.apple.com/join/yDJJBePw) | 先安装 TestFlight；可用版本以页面实际显示为准 |
-
-<details>
-<summary>不知道该选哪个 Mac 版本？</summary>
-
-点屏幕左上角苹果菜单 → **关于本机**。“芯片”显示 Apple M 系列时选 Apple 芯片版；“处理器”显示 Intel 时选 Intel 版。
-
-</details>
+[工控机使用手册](https://wuha-like-sleep.github.io/flashcast-download/manual.html)涵盖硬件选型、安装 U 盘制作、内置盘安装、首次投屏和后续升级。
 
 ## 开始投屏
 

@@ -14,6 +14,7 @@ const macInstallers = {
   macIntelPkg: /^FlashCast-\d+\.\d+\.\d+-macos-x86_64\.pkg$/,
 };
 const receiverFormats = {
+  standardUpdate: /^FlashCast-Standard-\d+\.\d+\.\d+-amd64\.fcbundle$/,
   androidTV: /^FlashCast-TV-\d+\.\d+\.\d+-androidtv\.apk$/,
   receiverWindows: /^FlashCast-Receiver-Setup-\d+\.\d+\.\d+-windows-x64\.exe$/,
   receiverWindowsZip: /^FlashCast-Receiver-\d+\.\d+\.\d+-windows-x64\.zip$/,
@@ -43,4 +44,11 @@ export function senderAssets(release) {
 
 export function updateAssets(release) {
   return selectAssets(release, {...formats, ...macInstallers, ...receiverFormats});
+}
+
+export function publicDownloads(release) {
+  const {macArmPkg, macIntelPkg, ...assets} = updateAssets(release);
+  if (macArmPkg) assets.macArm = macArmPkg;
+  if (macIntelPkg) assets.macIntel = macIntelPkg;
+  return assets;
 }

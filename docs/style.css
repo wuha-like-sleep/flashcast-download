@@ -157,3 +157,67 @@ textarea { resize: vertical; }
   .facts p { margin: 0; }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.download-page { min-height: 68vh; }
+.download-page h1 { font-size: clamp(38px, 4.5vw, 64px); letter-spacing: -.045em; }
+.source-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 20px; padding: 12px 16px; background: #eef1fb; border-radius: 9px; }
+.source-picker label { display: flex; align-items: center; gap: 10px; margin: 0; }
+.source-picker select { width: auto; margin: 0; min-height: 42px; }
+.source-picker [role=status], .source-picker details { color: var(--muted); font-size: 14px; }
+.source-picker details { margin-inline-start: auto; max-width: 32em; }
+.source-picker details summary { min-height: 40px; padding-block: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.source-picker details a { color: var(--blue); }
+.faq-search input { max-width: 32em; min-height: 44px; }
+.faq-group { margin-top: 24px; }
+.faq-group h3 { margin-bottom: 10px; }
+.faq-empty { margin: 16px 0; }
+@media (max-width: 600px) {
+  .source-picker { align-items: flex-start; flex-direction: column; }
+  .source-picker details { margin-inline-start: 0; }
+}
+
+.cast-demo { margin:0; min-width:0; }
+.demo-stage { position:relative; }
+.demo-stage canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.cast-demo figcaption { display:flex; align-items:center; gap:1rem; padding:.45rem .25rem 0; }
+.cast-demo button { border:0; background:var(--surface); color:var(--blue); border-radius:1rem; padding:.45rem 1rem; min-height:44px; font-weight:600; }
+.cast-demo input { width:auto; min-width:44px; flex:1; height:44px; padding:0; margin:0; accent-color:var(--blue); }
+.receiver-downloads { padding-block:0 4rem; }
+.receiver-downloads h2, #senders { margin-bottom:1rem; }
+.release-note,.tv-status { color:var(--muted); margin-top:1rem; }
+.tv-status { display:flex; flex-wrap:wrap; gap:1rem 2rem; list-style:none; padding:0; }
+.about-mark { margin-bottom:1.25rem; }
+.flow dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1.5rem; }
+.flow dl div,.markets div { border-top:1px solid var(--line); padding-block:1rem; }
+.flow dt,.markets dt { font-weight:650; }
+.flow dd,.markets dd { margin:.5rem 0 0; color:var(--muted); }
+.reader { max-width:760px; }
+.reader-back a,.section-jumps a,.document-index a { display:inline-flex; align-items:center; min-height:44px; color:var(--blue); }
+.reader h1 { margin:1rem 0 2rem; font-size:clamp(1.85rem,4vw,3.2rem); line-height:1.22; }
+.license-body p { white-space:pre-line; overflow-wrap:anywhere; margin:1rem 0; }
+.license-body h2 { line-height:1.4; margin:2rem 0 .5rem; }
+.section-jumps,.document-index nav { display:flex; flex-wrap:wrap; gap:.2rem 1.2rem; }
+.document-index summary,.section-jumps { padding-block:.65rem; }
+.hw-guide table { font-size:.95rem; }
+.hw-guide th,.hw-guide td { vertical-align:top; overflow-wrap:anywhere; }
+:root { color-scheme:light dark; }
+@media(prefers-color-scheme:dark) {
+  :root { --ink:#f3f5fb; --muted:#b3bfd4; --blue:#aabaff; --line:#3a455b; --page:#101520; --surface:#1a2231; }
+  .header,footer,.lang-switch div,.panel,.steps li,table,input,select,textarea,.skip { background:var(--surface); }
+  .guide-link,.file-link,.text-link,.prose a { color:var(--blue); }
+  .source-picker,thead th,.lang-switch div a:hover,.lang-switch div a[aria-current],.download-btn,.download-btn:hover { background:#26324a; color:#dbe3ff; }
+  .cta,.cta:hover { color:#111930; background:var(--blue); }
+  :focus-visible { outline-color:#bbccff; }
+}
+@media(max-width:720px) {
+  .head-row nav { flex-wrap:wrap; justify-content:flex-start; gap:0 12px; }
+  .head-row nav a,.brand,.footer-row nav a,.guide-link,.file-link,.text-link,.download-btn,.section-jumps a,.lang-switch a,.lang-switch summary { display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
+  .lang-switch div a { display:flex; }
+  .hw-guide th,.hw-guide td { padding:.5rem .35rem; }
+}
+.source-picker select,.source-picker summary,.document-index summary { min-height:44px; }
+@media(prefers-contrast:more) { :focus-visible { outline-width:4px; } }
+@media(max-width:600px) {
+  .source-picker label { flex-wrap:wrap; max-width:100%; }
+  .source-picker select { max-width:100%; }
+}

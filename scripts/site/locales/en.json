@@ -7,7 +7,8 @@
     "about": "About",
     "feedback": "Report an issue",
     "privacy": "Privacy policy",
-    "legal": "Open source & licenses"
+    "legal": "Open source & licenses",
+    "manual": "Industrial PC user manual"
   },
   "language": "Language",
   "skip": "Skip to content",
@@ -87,52 +88,12 @@
     ]
   ],
   "faq": "Common questions",
-  "questions": [
-    [
-      "My iPhone connects but the display stays idle.",
-      "Allow Local Network access for Flash Cast. Select the receiver and enter its code in the app. In the system broadcast picker, choose Flash Cast, tap Start Broadcast and wait for the countdown."
-    ],
-    [
-      "Why can’t I find a receiver on campus or at work?",
-      "Check that the network lets the two devices communicate. If it does, try the receiver’s IP address in the sender. Guest networks or client isolation may block traffic. Ask the network administrator if needed."
-    ],
-    [
-      "Which Mac installer should I choose?",
-      "Open About This Mac in the Apple menu. Choose Apple silicon for an M-series chip or Intel for an Intel processor."
-    ],
-    [
-      "What can I try if 4K playback stutters?",
-      "Check the receiver’s display resolution and hardware decoding support. Try Ethernet, then adjust the frame rate and quality. The source image also affects the result."
-    ],
-    [
-      "How do I end an iPhone broadcast?",
-      "Stop the broadcast in Control Center or from the status bar. Pausing in FlashCast stops the transmission of new frames."
-    ]
-  ],
   "aboutTitle": "About FlashCast",
   "aboutText": "FlashCast shares screens in meetings, classrooms and at home. A phone or computer sends the picture to a TV, receiving computer or casting box. You can start without an account.",
   "progress": "Release progress",
   "previewTitle": "0.5.0 · In testing",
-  "previewText": "iOS build 50001 has been uploaded to App Store Connect. The guided Mac installers and box updates are in acceptance testing. The download section lists public releases.",
+  "previewText": "iOS and tvOS build 50001 has been uploaded to App Store Connect. The guided Mac installers and box updates are in acceptance testing. The download section lists public releases.",
   "record": "App filing number (China)",
-  "feedbackTitle": "Report an issue",
-  "feedbackIntro": "Tell us which device you used and where the problem occurred so we can reproduce it.",
-  "platform": "Device platform",
-  "choosePlatform": "Choose a platform",
-  "other": "Other device",
-  "version": "App version (optional)",
-  "versionHint": "For example, 0.4.11",
-  "detail": "Issue and steps to reproduce",
-  "detailHint": "What did you do, what did you expect, and what appeared on screen?",
-  "prepare": "Prepare email",
-  "copy": "Copy report",
-  "copied": "Report copied.",
-  "copyFail": "Select the report below and copy it manually.",
-  "draft": "Review and send the draft in your email app. If it did not open, copy the report and email it to the address below.",
-  "feedbackNote": "Leave out cast codes, activation keys and meeting content. Your report stays on this page until you share it by email.",
-  "mail": "Support email",
-  "publicIssues": "View public issues",
-  "publicNote": "GitHub Issues are publicly visible.",
   "legalTitle": "Open source & software licenses",
   "legalIntro": "FlashCast is proprietary software. Its open-source components are distributed under their respective licenses and vary by platform and version.",
   "agreement": "Receiver software license",
@@ -146,11 +107,205 @@
   "ffText": "Upstream FFmpeg source used by the desktop build and the macOS encoder patch",
   "patch": "View patch",
   "original": "Download the published policy, including its English summary",
-  "privacyDate": "Updated November 14, 2026",
+  "privacyDate": "Updated December 12, 2026",
   "privacyRead": "This page presents the published FlashCast privacy policy.",
   "navSupport": "Support",
   "unresolved": "Still need help?",
   "helpFeedback": "Send us the platform, version and the message you saw.",
   "back": "Back to home",
-  "notices": "Distributed license and copyright notices"
+  "notices": "Distributed license and copyright notices",
+  "downloadCenter": "Download center",
+  "sourceLabel": "Download source",
+  "automatic": "Automatic",
+  "mirrorName": "Mainland China mirror",
+  "usingGithub": "Using direct GitHub release links.",
+  "usingMirror": "Using the mainland China mirror.",
+  "usingMixed": "Mirrored files download locally. Other files use GitHub.",
+  "mirrorMissing": "This version is unavailable on the mirror. Downloads use GitHub.",
+  "issueLink": "Report on GitHub (sign-in required)",
+  "faqCategories": [
+    "Pairing and casting",
+    "Picture and sound",
+    "Installation and downloads"
+  ],
+  "searchFAQ": "Search common questions",
+  "emptyFAQ": "No matching questions. Try “code” or “4K”.",
+  "faqGroups": [
+    [
+      [
+        "ios",
+        "My iPhone connects but the display stays idle.",
+        "Allow Local Network access for Flash Cast. Select the receiver and enter its code in the app. In the system broadcast picker, choose Flash Cast, tap Start Broadcast and wait for the countdown."
+      ],
+      [
+        "network",
+        "Why can’t I find a receiver on campus or at work?",
+        "Check that the network lets the two devices communicate. If it does, try the receiver’s IP address in the sender. Guest networks or client isolation may block traffic. Ask the network administrator if needed."
+      ],
+      [
+        "code",
+        "Why does pairing fail even with the right code?",
+        "Stop any active screen broadcast, return to FlashCast and select the receiver again. Check its name and the current code on its display. Start the broadcast once paired."
+      ],
+      [
+        "stop",
+        "How do I end an iPhone broadcast?",
+        "Stop the broadcast in Control Center or from the status bar. Pausing in FlashCast stops the transmission of new frames."
+      ]
+    ],
+    [
+      [
+        "quality",
+        "What can I try if 4K playback stutters?",
+        "Check the receiver’s display resolution and hardware decoding support. Try Ethernet, then adjust the frame rate and quality. The source image also affects the result."
+      ],
+      [
+        "freeze",
+        "The picture is frozen but the sender still shows connected.",
+        "Check whether sharing is paused. Resume it and show something moving. If it stays frozen, end the session and reconnect. In a report, include both app versions, resolution and network type."
+      ]
+    ],
+    [
+      [
+        "mac",
+        "Which Mac installer should I choose?",
+        "Open About This Mac in the Apple menu. Choose Apple silicon for an M-series chip or Intel for an Intel processor."
+      ],
+      [
+        "source",
+        "How can I switch from a slow GitHub download?",
+        "Choose the mainland China mirror in the download center, then click the same installer. Files that have not synced for this release still download directly from GitHub."
+      ],
+      [
+        "box",
+        "Which update should I use for a ByWave or Shoucheng box?",
+        "Check the industrial PC manual for USB update support. Use the standard update for the system or a matching brand .fcupd for brand assets. Put one compatible file at the USB root and remove it when prompted."
+      ]
+    ]
+  ],
+  "routingNote": "Automatic selection uses the network exit region reported by the mirror.",
+  "demo": [
+    "Play casting demo",
+    "Pause demo",
+    "Demo position"
+  ],
+  "aboutFlow": [
+    "One session, two devices",
+    "Sender",
+    "Choose a phone screen, desktop or window and start sharing through the system prompt.",
+    "Receiver",
+    "Open FlashCast on the meeting room display and enter its cast code on the sender.",
+    "Stop sharing from the sender when you finish."
+  ],
+  "securePrivacy": [
+    "Secure pairing and local discovery",
+    "On compatible versions, the cast code lets the two devices establish session keys. Control messages, video and audio are encrypted in that session. Discovery and connections still expose some network metadata, such as device addresses, to local devices or administrators. Older compatibility modes can provide different protection."
+  ],
+  "webPrivacy": [
+    "Downloads and region selection",
+    "In automatic mode pages with download links request a release manifest from flashcast.by-wave.cn. The mirror receives your IP and can look up your network exit region locally. The page uses that result to select a download URL. A manual choice is stored in the current browser tab. GitHub or the mirror receives the IP, path and time of a download request. These requests contain no cast content or code. Feedback opens GitHub, where public issues are visible to others."
+  ],
+  "regional": [
+    "Communications, encryption and regional rules",
+    "Secure pairing uses SPAKE2 from BoringSSL, derives keys with HKDF-SHA-256 and protects control messages and media with ChaCha20-Poly1305. The versions and connection mode on both devices determine which path is used. Download region selection changes only the file URL.",
+    "Open-source licences set conditions for use and redistribution. Publishers and redistributors should check classification, declarations and licensing for the specific build, origin, destination and use. Organisations should also check local rules for screen capture, network administration and international transfers of personal data. Selected authorities are listed below."
+  ],
+  "markets": [
+    [
+      "Mainland China",
+      "Article 28 of the Cryptography Law distinguishes controlled commercial cryptography from cryptography in mass consumer products. Classification depends on the product."
+    ],
+    [
+      "United States",
+      "For software subject to the EAR, mass-market encryption may require classification or reporting. Check the BIS conditions for the distribution in question."
+    ],
+    [
+      "European Union",
+      "For cross-border distribution, consult Annex I, Category 5 Part 2 of the Dual-Use Regulation, its notes and the competent national authority."
+    ],
+    [
+      "France",
+      "Supply or first import of cryptology products may involve ANSSI formalities. For distribution through the French App Store, also check Apple’s documentation requirements for the encryption used."
+    ],
+    [
+      "Japan",
+      "METI provides classification guidance under the Foreign Exchange and Foreign Trade Act. The mass-market cryptography exclusions have specific conditions."
+    ],
+    [
+      "South Korea",
+      "The strategic items lists cover telecommunications and information security. Yestrade provides classification and export licensing guidance for cross-border supply."
+    ]
+  ],
+  "contents": "On this page",
+  "publicDownloads": [
+    "Public senders",
+    "Public receivers",
+    "Industrial PC installation image",
+    "USB update package",
+    "This public release has no separate standard USB update file.",
+    "Windows receiver installer",
+    "Portable ZIP",
+    "Android TV APK",
+    "Installation media",
+    "The appliance image installs a complete system. Back up the target internal drive before installation.",
+    "Industrial PC hardware and acceptance"
+  ],
+  "hardware": [
+    [
+      "Linux industrial receivers",
+      "For IT deployments with one active stream. Validate a sample with the intended board and display before ordering a fleet.",
+      "Component",
+      "Minimum · 1080p",
+      "Recommended · 4K"
+    ],
+    [
+      "Processor and decoding",
+      "x86-64, at least 2 threads and driver-supported H.264 decoding. A J4125-class box is a starting point for testing.",
+      "Intel N100 class or above, at least 4 threads. Verify hardware H.264 and HEVC decoding at the target resolution with VA-API."
+    ],
+    [
+      "Memory and internal drive",
+      "2 GiB RAM and an installation drive of at least 12 GiB. Choose a drive sold as 16 GB or larger.",
+      "8 GiB RAM and a 64 GB SSD for dual system slots and upgrade headroom."
+    ],
+    [
+      "Display and network",
+      "1080p output, wired 100 Mb/s LAN and mutual reachability.",
+      "Gigabit Ethernet and 3840 × 2160 output. For 60 Hz, verify the display, ports, cables and adapters together."
+    ],
+    [
+      "On-site acceptance",
+      "Play moving content for at least 15 minutes with a production sender. Record codec, output refresh rate, dropped frames and temperature. Test 1080p, then 4K30 and 4K60 separately. One J4125 installation showed about 30 ms latency and also reported frame drops. This was a single field observation."
+    ]
+  ],
+  "manual": [
+    [
+      "Industrial PC user manual",
+      "Install the public FlashCast x86-64 receiver system and start your first cast."
+    ],
+    [
+      "Before you begin",
+      "Back up the internal drive. Prepare an erasable USB drive, a display and Ethernet. Disconnect unrelated drives if practical. Have a temporary keyboard available for the boot menu and disk selection."
+    ],
+    [
+      "Create installation media",
+      "Download the public .img.xz image. In balenaEtcher, select the image and identify the USB drive by model and capacity. Flash the whole drive and wait for verification. This erases the USB drive."
+    ],
+    [
+      "Install on the internal drive",
+      "Connect the display and Ethernet and boot from USB. Select a language and verify the internal disk model and size. Some versions start a countdown when only one target is found. Installation erases existing data on that drive. When prompted, remove the USB drive and boot from internal storage."
+    ],
+    [
+      "Cast for the first time",
+      "Wait for the receiver name and cast code. Connect a phone or computer to a LAN that can reach the box. Select the receiver and enter its current code. On iPhone, select Flash Cast in the system broadcast sheet and tap Start Broadcast. Check the picture and sound on the display."
+    ],
+    [
+      "Update an installed receiver",
+      "Check the installed version and release instructions. USB-update-capable installations read one compatible, signed update file from the root of a USB drive. Use the standard package for system updates and the matching brand .fcupd for brand assets. Keep power connected. Remove the USB drive when prompted, reboot and confirm the installed version."
+    ],
+    [
+      "First boot troubleshooting",
+      "If the installer returns, remove the installation USB. If firmware setup opens, check that it sees the internal drive and select its boot entry. If the receiver is idle but undiscoverable, check mutual LAN reachability and try its displayed IP address."
+    ]
+  ]
 }
