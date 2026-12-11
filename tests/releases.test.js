@@ -12,3 +12,20 @@ test('Update manifest includes matching receiver packages without adding them to
   assert.deepEqual(Object.keys(updateAssets(release)), ['android','windows','androidTV','receiverWindows','box']);
   assert.throws(() => updateAssets({...release, tag_name:'v0.4.6'}));
 });
+
+test('Mac downloads prefer the same-version wizard per chip and keep DMGs in the update manifest', () => {
+  const asset = name => ({...release.assets[0], name, browser_download_url:
+    `https://github.com/wuha-like-sleep/flashcast-download/releases/download/v0.4.5/${name}`});
+  const armDmg = asset('FlashCast-0.4.5-macos-arm64.dmg');
+  const armPkg = asset('FlashCast-0.4.5-macos-arm64.pkg');
+  const intelDmg = asset('FlashCast-0.4.5-macos-x86_64.dmg');
+  for (const pair of [[armDmg, armPkg], [armPkg, armDmg]]) {
+    const r = {...release, assets: [...pair, intelDmg, asset('FlashCast-0.4.4-macos-x86_64.pkg')]};
+    assert.equal(senderAssets(r).macArm.name, armPkg.name);
+    assert.equal(senderAssets(r).macIntel.name, intelDmg.name);
+    assert.equal(updateAssets(r).macArm.name, armDmg.name);
+    assert.equal(updateAssets(r).macArmPkg.name, armPkg.name);
+  }
+  const invalid = {...armPkg, browser_download_url: 'https://example.com/installer.pkg'};
+  assert.equal(senderAssets({...release, assets: [invalid, armDmg]}).macArm.name, armDmg.name);
+});

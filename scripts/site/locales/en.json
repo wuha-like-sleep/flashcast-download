@@ -1,0 +1,156 @@
+{
+  "site": "Screen sharing",
+  "nav": {
+    "home": "Product",
+    "download": "Downloads",
+    "help": "Help",
+    "about": "About",
+    "feedback": "Report an issue",
+    "privacy": "Privacy policy",
+    "legal": "Open source & licenses"
+  },
+  "language": "Language",
+  "skip": "Skip to content",
+  "menu": "Navigation",
+  "headline": [
+    "Your screen.",
+    "A bigger view."
+  ],
+  "intro": "Share the picture and sound from your phone or computer with a meeting room display, TV or receiver on your local network.",
+  "get": "Get FlashCast",
+  "guide": "Connection guide",
+  "image": "A laptop and a large display show the same blue mountain image.",
+  "features": [
+    [
+      "Up to 4K",
+      "Keep fine details on compatible hardware and networks."
+    ],
+    [
+      "Original aspect ratio",
+      "Share portrait and landscape content at its native proportions."
+    ],
+    [
+      "Local connection",
+      "Video and audio go directly to the receiver you choose."
+    ]
+  ],
+  "dlTitle": "Choose your sending device",
+  "dlIntro": "Install FlashCast on the phone or computer whose screen you want to share.",
+  "stable": "Public release",
+  "current": "Your device",
+  "choose": "Choose a version",
+  "unavailable": "Unavailable in this release",
+  "app": "View in App Store",
+  "storeHint": "See the App Store for the available version.",
+  "platforms": [
+    "Start sharing with the system broadcast picker.",
+    "Get the APK for Android phones.",
+    "Share your desktop or a selected window.",
+    "Check your chip in About This Mac.",
+    "Packages for x86-64 Linux computers."
+  ],
+  "files": [
+    "Download APK",
+    "Download installer",
+    "Portable ZIP",
+    "Apple silicon",
+    "Intel",
+    "DEB package",
+    "TAR.GZ archive"
+  ],
+  "tvTitle": "Big-screen receivers",
+  "tvText": "Open FlashCast on the receiving device to see its cast code.",
+  "tvRows": [
+    [
+      "Apple TV",
+      "Native tvOS receiver in preparation"
+    ],
+    [
+      "Samsung TV",
+      "Native Tizen support in development"
+    ]
+  ],
+  "helpTitle": "Start your first cast",
+  "helpIntro": "Have your sending device ready and open FlashCast on the receiving display.",
+  "steps": [
+    [
+      "Join the network",
+      "Connect both devices to a local network where they can reach each other."
+    ],
+    [
+      "Enter the cast code",
+      "Open the sender, choose the display and enter the code currently shown on it."
+    ],
+    [
+      "Share your screen",
+      "Choose what to share and grant screen recording permission when prompted."
+    ]
+  ],
+  "faq": "Common questions",
+  "questions": [
+    [
+      "My iPhone connects but the display stays idle.",
+      "Allow Local Network access for Flash Cast. Select the receiver and enter its code in the app. In the system broadcast picker, choose Flash Cast, tap Start Broadcast and wait for the countdown."
+    ],
+    [
+      "Why can’t I find a receiver on campus or at work?",
+      "Check that the network lets the two devices communicate. If it does, try the receiver’s IP address in the sender. Guest networks or client isolation may block traffic. Ask the network administrator if needed."
+    ],
+    [
+      "Which Mac installer should I choose?",
+      "Open About This Mac in the Apple menu. Choose Apple silicon for an M-series chip or Intel for an Intel processor."
+    ],
+    [
+      "What can I try if 4K playback stutters?",
+      "Check the receiver’s display resolution and hardware decoding support. Try Ethernet, then adjust the frame rate and quality. The source image also affects the result."
+    ],
+    [
+      "How do I end an iPhone broadcast?",
+      "Stop the broadcast in Control Center or from the status bar. Pausing in FlashCast stops the transmission of new frames."
+    ]
+  ],
+  "aboutTitle": "About FlashCast",
+  "aboutText": "FlashCast shares screens in meetings, classrooms and at home. A phone or computer sends the picture to a TV, receiving computer or casting box. You can start without an account.",
+  "progress": "Release progress",
+  "previewTitle": "0.5.0 · In testing",
+  "previewText": "iOS build 50001 has been uploaded to App Store Connect. The guided Mac installers and box updates are in acceptance testing. The download section lists public releases.",
+  "record": "App filing number (China)",
+  "feedbackTitle": "Report an issue",
+  "feedbackIntro": "Tell us which device you used and where the problem occurred so we can reproduce it.",
+  "platform": "Device platform",
+  "choosePlatform": "Choose a platform",
+  "other": "Other device",
+  "version": "App version (optional)",
+  "versionHint": "For example, 0.4.11",
+  "detail": "Issue and steps to reproduce",
+  "detailHint": "What did you do, what did you expect, and what appeared on screen?",
+  "prepare": "Prepare email",
+  "copy": "Copy report",
+  "copied": "Report copied.",
+  "copyFail": "Select the report below and copy it manually.",
+  "draft": "Review and send the draft in your email app. If it did not open, copy the report and email it to the address below.",
+  "feedbackNote": "Leave out cast codes, activation keys and meeting content. Your report stays on this page until you share it by email.",
+  "mail": "Support email",
+  "publicIssues": "View public issues",
+  "publicNote": "GitHub Issues are publicly visible.",
+  "legalTitle": "Open source & software licenses",
+  "legalIntro": "FlashCast is proprietary software. Its open-source components are distributed under their respective licenses and vary by platform and version.",
+  "agreement": "Receiver software license",
+  "terms": "Read the original version 1.0 agreement shown during receiver installation.",
+  "rights": "FlashCast copyright notice",
+  "components": "Third-party components",
+  "component": "Component",
+  "license": "License",
+  "source": "Upstream & source",
+  "otherLibs": "Some distributions also include FreeType, HarfBuzz, libpng, zlib, Brotli, curl or runtime libraries. See the licenses directory in the relevant installer.",
+  "ffText": "Upstream FFmpeg source used by the desktop build and the macOS encoder patch",
+  "patch": "View patch",
+  "original": "Download the published policy, including its English summary",
+  "privacyDate": "Updated November 14, 2026",
+  "privacyRead": "This page presents the published FlashCast privacy policy.",
+  "navSupport": "Support",
+  "unresolved": "Still need help?",
+  "helpFeedback": "Send us the platform, version and the message you saw.",
+  "back": "Back to home",
+  "notices": "Distributed license and copyright notices"
+}

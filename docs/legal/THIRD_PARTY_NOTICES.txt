@@ -1,0 +1,29 @@
+# 第三方组件
+
+FlashCast 本身为闭源软件（见 `LICENSE`）。下表列出发行版中包含的第三方组件，以及每个组件的许可证对发行方式的要求。
+
+| 组件 | 许可证 | 使用方式与要求 |
+|---|---|---|
+| FFmpeg（libavcodec / libavutil / libswscale） | LGPL-2.1+ | **必须用 LGPL 配置自行编译**（不加 `--enable-gpl`，不链接 x264、x265），以**动态库**形式随安装包分发，并提供 FFmpeg 源码获取方式 |
+| OpenH264 | BSD-2-Clause | 没有硬件编码器时的软件编码后备 |
+| Opus（libopus，声音编解码） | BSD-3-Clause | 静态链接；需要附带版权声明和许可证文本（`licenses/opus.txt`） |
+| libcurl（Linux 普通版更新检查） | curl license（MIT/X 风格） | 动态链接；依赖库及发行版版权文本由 Linux 打包脚本一并复制至 `licenses`；定制版关闭检查时不引入此依赖 |
+| SDL2 | zlib | 无额外要求 |
+| SDL2_ttf | zlib | 无额外要求 |
+| FreeType（SDL2_ttf 依赖） | FreeType License（FTL） | 文档中需要注明使用了 FreeType |
+| Noto Sans CJK（子集，`desktop/assets/`） | SIL OFL 1.1 | 许可证见 `desktop/assets/FONT-LICENSE.txt` |
+| GCC 运行库（Windows 版：libstdc++、libgcc、libwinpthread） | GPL-3.0 + GCC 运行库例外 / MIT | 运行库例外允许随闭源程序分发 |
+| HarfBuzz、libpng、zlib、Brotli 等（SDL2_ttf 的依赖） | MIT / libpng / zlib | 许可证文本随安装包的 `licenses` 目录附带 |
+| UxPlay（AirPlay 接收模块，计划中） | GPL-3.0 | 作为独立进程运行；该模块的源码（含我们的修改）放在单独的公开仓库 |
+
+## 开发环境与发行版的区别
+
+开发时可以直接链接系统自带的 FFmpeg。但 Ubuntu、Debian 等发行版自带的 FFmpeg 启用了 GPL，并且链接了 libx264，**不能用于闭源发行版**。编码器选择逻辑会按顺序探测 `libopenh264` 和 `libx264`，发行版的 FFmpeg 里没有 x264，所以不会被选中。
+
+## H.264 专利
+
+H.264 编解码受专利池（Via LA）约束。使用操作系统或显卡驱动自带的硬件编解码器时，通常由硬件或系统厂商覆盖授权；内嵌软件编解码器时，需要自行评估授权问题。正式商用前请法务确认。
+
+## BoringSSL
+
+Secure pairing and transport use BoringSSL, pinned to commit `95f9e9f22f23f429c441c93d476ea52ee05b25e0`, under the Apache License 2.0. The source is available at https://github.com/google/boringssl. A copy of the upstream license is in `core/crypto/LICENSE.txt` and distributed with the desktop, Android and iOS apps. Cryptographic symbols are prefixed `flashcast_bssl` to isolate this private static copy from other dependencies.

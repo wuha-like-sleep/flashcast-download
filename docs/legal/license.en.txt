@@ -1,0 +1,27 @@
+FlashCast Software License Agreement (Version 1.0)
+
+Please read this agreement before using the software. Choosing "Agree and continue" means you accept all of its terms.
+
+1. License grant
+We grant you a non-exclusive, non-transferable license to install and use this software on devices you own or lawfully manage, to receive and display wireless casts.
+
+2. Restrictions
+You must not: (a) reverse-engineer, decompile, or attempt to extract the source code of this software, except where applicable law expressly permits it; (b) sell, rent, or sublicense the software itself; (c) remove or alter copyright or trademark notices in the software; (d) use the software for unlawful activity, or to display content you have no right to display.
+
+3. Content and network
+The software carries, over your local network, the casts you initiate; the transmission is encrypted. The software does not collect or upload your cast content. Online updates, where offered, download signed software packages only.
+
+4. Updates
+Updates to this software are governed by this agreement; if an update ships with a newer agreement text, the newer text applies.
+
+5. No warranty
+The software is provided "as is". To the maximum extent permitted by applicable law, we disclaim all express or implied warranties, including merchantability, fitness for a particular purpose, and non-infringement. Casting performance depends on your network, sending devices, and displays, and is not guaranteed in every environment.
+
+6. Limitation of liability
+To the maximum extent permitted by applicable law, we are not liable for any indirect, incidental, or consequential loss arising from the use of, or inability to use, this software.
+
+7. Termination
+If you breach this agreement, the license above ends automatically; you must then stop using the software and delete your copies.
+
+8. General
+This agreement is governed by the law of the place where the device was sold. If any term is held invalid, the remaining terms stay in effect.

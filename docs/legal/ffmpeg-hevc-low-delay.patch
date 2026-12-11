@@ -1,0 +1,10 @@
+--- a/libavcodec/videotoolboxenc.c
++++ b/libavcodec/videotoolboxenc.c
+@@ -1687,5 +1687,6 @@
+     // low-latency mode: eliminate frame reordering, follow a one-in-one-out encoding mode
+-    if ((avctx->flags & AV_CODEC_FLAG_LOW_DELAY) && avctx->codec_id == AV_CODEC_ID_H264) {
++    if ((avctx->flags & AV_CODEC_FLAG_LOW_DELAY) &&
++        (avctx->codec_id == AV_CODEC_ID_H264 || avctx->codec_id == AV_CODEC_ID_HEVC)) {
+         CFDictionarySetValue(enc_info,
+                              compat_keys.kVTVideoEncoderSpecification_EnableLowLatencyRateControl,
+                              kCFBooleanTrue);

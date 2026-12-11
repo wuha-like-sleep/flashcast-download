@@ -9,6 +9,10 @@ const formats = {
   linuxDeb: /^flashcast_\d+\.\d+\.\d+_amd64\.deb$/,
   linuxTar: /^flashcast-\d+\.\d+\.\d+-linux-amd64\.tar\.gz$/,
 };
+const macInstallers = {
+  macArmPkg: /^FlashCast-\d+\.\d+\.\d+-macos-arm64\.pkg$/,
+  macIntelPkg: /^FlashCast-\d+\.\d+\.\d+-macos-x86_64\.pkg$/,
+};
 const receiverFormats = {
   androidTV: /^FlashCast-TV-\d+\.\d+\.\d+-androidtv\.apk$/,
   receiverWindows: /^FlashCast-Receiver-Setup-\d+\.\d+\.\d+-windows-x64\.exe$/,
@@ -31,9 +35,12 @@ function selectAssets(release, supported) {
 }
 
 export function senderAssets(release) {
-  return selectAssets(release, formats);
+  const {macArmPkg, macIntelPkg, ...assets} = selectAssets(release, {...formats, ...macInstallers});
+  if (macArmPkg) assets.macArm = macArmPkg;
+  if (macIntelPkg) assets.macIntel = macIntelPkg;
+  return assets;
 }
 
 export function updateAssets(release) {
-  return selectAssets(release, {...formats, ...receiverFormats});
+  return selectAssets(release, {...formats, ...macInstallers, ...receiverFormats});
 }

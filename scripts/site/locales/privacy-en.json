@@ -1,0 +1,38 @@
+[
+  [
+    "Scope",
+    "FlashCast covers the desktop, iOS and Android apps, television apps and receiver systems. Screen images and sound travel only over the local network and are not uploaded to our servers."
+  ],
+  [
+    "Accounts and usage statistics",
+    "FlashCast requires no registration or login. It contains no advertising, analytics or crash reporting. We cannot see what you cast or tell whether you are using the software. Update checks are described below."
+  ],
+  [
+    "Screen and sound",
+    "Capture begins only when you start casting. On iOS, system screen recording and broadcasting controls capture. You can stop it from Control Center or the status bar. Encoded video and enabled audio go directly to the receiver you select. They do not pass through a server, get saved to a file or get uploaded to the internet. Pausing stops new video frames from being sent. The iOS system broadcast may continue until you stop it in Control Center."
+  ],
+  [
+    "Local network access",
+    "FlashCast uses local network access to discover and connect to receivers. Casting traffic travels between your device and your selected receiver."
+  ],
+  [
+    "Update checks",
+    "While idle, standard desktop, Android phone and Android TV editions query GitHub over HTTPS for available versions and installation packages. Requests omit cast content, sound, cast codes and device names. GitHub receives ordinary network information such as IP address and request time. Choosing to update opens the download in your system browser. Custom builds disable this check. iOS and tvOS use the App Store or TestFlight for updates."
+  ],
+  [
+    "Settings on your device",
+    "The app stores settings such as the device name, language and additional subnets locally. These settings are not sent to the update service. Desktop updates and uninstalls retain configuration for reinstallation. You can remove it by deleting the app’s configuration directory. Mobile platforms apply their own uninstall and backup rules."
+  ],
+  [
+    "Children’s privacy",
+    "FlashCast has no accounts or usage tracking and does not specifically collect personal information from children. Update checks work as described above."
+  ],
+  [
+    "Policy changes",
+    "Changes will appear on this page with an updated revision date."
+  ],
+  [
+    "Contact",
+    "For questions, email info@by-wave.com or use GitHub Issues."
+  ]
+]
