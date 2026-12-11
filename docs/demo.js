@@ -47,6 +47,7 @@ if (figure) {
   function stop() {
     running=false;
     cancelAnimationFrame(request);
+    button.classList.remove('playing');
     button.textContent=button.dataset.play;
   }
   function tick(now) {
@@ -62,6 +63,7 @@ if (figure) {
       if(running) { stop(); return; }
       if(position>=1) position=0;
       running=true;
+      button.classList.add('playing');
       button.textContent=button.dataset.pause;
       start=performance.now()-duration*position;
       request=requestAnimationFrame(tick);

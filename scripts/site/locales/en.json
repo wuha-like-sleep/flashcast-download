@@ -178,8 +178,8 @@
       ],
       [
         "box",
-        "Which update should I use for a ByWave or Shoucheng box?",
-        "Check the industrial PC manual for USB update support. Use the standard update for the system or a matching brand .fcupd for brand assets. Put one compatible file at the USB root and remove it when prompted."
+        "How do I update an installed receiver from USB?",
+        "Check the public receivers section of Downloads for a standard update package. Match it to your installed version and follow the steps in the manual."
       ]
     ]
   ],
@@ -275,7 +275,7 @@
     ],
     [
       "On-site acceptance",
-      "Play moving content for at least 15 minutes with a production sender. Record codec, output refresh rate, dropped frames and temperature. Test 1080p, then 4K30 and 4K60 separately. One J4125 installation showed about 30 ms latency and also reported frame drops. This was a single field observation."
+      "Play moving content for at least 15 minutes with a production sender. Record codec, output refresh rate, dropped frames and temperature. Test 1080p, then 4K30 and 4K60 separately."
     ]
   ],
   "manual": [
@@ -301,7 +301,7 @@
     ],
     [
       "Update an installed receiver",
-      "Check the installed version and release instructions. USB-update-capable installations read one compatible, signed update file from the root of a USB drive. Use the standard package for system updates and the matching brand .fcupd for brand assets. Keep power connected. Remove the USB drive when prompted, reboot and confirm the installed version."
+      "Confirm that your installed version supports USB updates. Get the compatible standard package from Downloads and place one update file at the root of the USB drive, keeping its filename. Insert the drive, keep power connected and remove it when prompted. Check the version in Settings after restart."
     ],
     [
       "First boot troubleshooting",

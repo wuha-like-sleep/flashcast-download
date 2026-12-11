@@ -21,6 +21,7 @@ test('both hosts render all translations, policies, working local links and stab
         for(const page of pages) {
           const file=join(output,dir,page+'.html');
           const html=await readFile(file,'utf8');
+          assert.doesNotMatch(html,/\.fcupd\b/i);
           assert.doesNotMatch(html,/undefined|\{\{[A-Z]+\}\}/);
           assert.equal((html.match(/<h1(?: |>)/g)||[]).length,1);
           assert.equal((html.match(/rel="alternate"/g)||[]).length,6);
@@ -38,6 +39,9 @@ test('both hosts render all translations, policies, working local links and stab
         }
         const reader=await readFile(join(output,dir,'legal/license.zh-CN.html'),'utf8');
         assert.ok(reader.includes('1. 许可授予') && reader.includes('7. 终止'));
+        assert.equal((reader.match(/id="clause-\d+"/g)||[]).length,8);
+        const notices=await readFile(join(output,dir,'legal/THIRD_PARTY_NOTICES.html'),'utf8');
+        assert.ok(notices.includes('<table>') && !notices.includes('|---|'));
         const legacy=await readFile(join(output,dir,'feedback.html'),'utf8');
         assert.ok(legacy.includes('http-equiv="refresh"') && legacy.includes('/issues/new'));
       }
