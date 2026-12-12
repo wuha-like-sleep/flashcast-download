@@ -83,14 +83,15 @@ function downloads(c, homePage = false) {
     '" data-manifest="'+root+'latest.json" data-github="'+esc(t.usingGithub)+'" data-mirror="'+esc(t.usingMirror)+'" data-mixed="'+esc(t.usingMixed)+'" data-missing="'+esc(t.mirrorMissing)+'">'+
     '<summary>'+esc(t.sourceLabel)+'</summary><div class="source-options"><label>'+esc(t.sourceLabel)+'<select><option value="auto">'+esc(t.automatic)+'</option><option value="github">GitHub</option><option value="mirror">'+esc(t.mirrorName)+'</option></select></label>'+
     '<span role="status"></span><p>'+esc(t.routingNote)+' '+anchor('https://db-ip.com','IP Geolocation by DB-IP')+'</p></div></details>';
+  const platformSender = key => ['android','windows','windowsZip','macArm','macIntel','linuxDeb','linuxTar'].includes(key);
   const assetLink = (key, label, primary) => {
     const asset = assets[key];
     if (!asset) return '<span class="unavailable">'+esc(t.unavailable)+'</span>';
     const mirrorPath = mirror ? root+'downloads/'+asset.name : 'https://flashcast.by-wave.cn/downloads/'+asset.name;
-    const attributes = 'class="'+(primary?'download-btn':'file-link')+'" data-asset="'+key+'" data-name="'+esc(asset.name)+
+    const attributes = 'class="'+(primary?'download-btn':'file-link')+'" data-asset="'+key+'" data-version="'+esc(asset.version || version)+'" data-name="'+esc(asset.name)+
       '" data-size="'+asset.size+'" data-sha256="'+esc(asset.sha256 || '')+'" data-mirror="'+esc(mirrorPath)+'"'+(asset.ready?' data-ready':'');
     const offline = mirror ? '<noscript>'+anchor(mirrorPath,label+' · '+t.mirrorName,'download')+'</noscript>' : '';
-    return anchor(asset.url,label,attributes)+offline;
+    return anchor(asset.url,label,attributes)+offline+(asset.version && asset.version!==version && !platformSender(key) ? '<small class="file-meta">'+esc(asset.version)+'</small>' : '');
   };
   const platforms = [
     ['ios','iPhone & iPad',[],[]],['android','Android',['android'],[0]],
@@ -100,7 +101,7 @@ function downloads(c, homePage = false) {
   const cards = platforms.map(([id,name,keys,labels],i) => {
     const links = id==='ios' ? anchor(apple,t.app,'class="download-btn"') :
       keys.map((key,j)=>assetLink(key,t.files[labels[j]],j===0)).join('');
-    const meta = id==='ios' ? t.storeHint : keys.filter(key=>assets[key]).map(key=>assets[key].name.split('.').at(-1).toUpperCase()+' · '+(assets[key].size/1048576).toFixed(1)+' MiB').join(' / ');
+    const meta = id==='ios' ? t.storeHint : keys.filter(key=>assets[key]).map(key=>(assets[key].version || version)+' · '+assets[key].name.split('.').at(-1).toUpperCase()+' · '+(assets[key].size/1048576).toFixed(1)+' MiB').join(' / ');
     return '<article class="platform" data-platform="'+id+'" id="download-'+id+'"><div class="platform-title"><svg class="os" aria-hidden="true"><use href="'+root+'assets/platforms.svg#'+(id)+'"/></svg><h3>'+esc(name)+'</h3><small class="this-device" hidden>'+esc(t.current)+'</small></div><p>'+esc(t.platforms[i])+'</p><div class="files">'+links+'</div><small class="file-meta">'+esc(meta)+'</small></article>';
   }).join('');
   const d=t.publicDownloads;
