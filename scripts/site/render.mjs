@@ -127,8 +127,7 @@ function home(c) {
   const facts=t.features.map(([h,p])=>'<div><h2>'+esc(h)+'</h2><p>'+esc(p)+'</p></div>').join('');
   return '<script defer src="'+root+'demo.js"></script><section class="hero"><div class="hero-inner shell"><div class="hero-copy"><h1>'+esc(t.headline[0])+'<br><em>'+esc(t.headline[1])+'</em></h1><p>'+esc(t.intro)+'</p><div class="hero-actions">'+
     anchor('#download-heading',t.get,'class="cta"')+anchor('help.html',t.guide,'class="guide-link"')+
-    '</div></div><figure class="cast-demo"><div class="demo-stage"><picture class="hero-photo"><source media="(max-width: 720px)" srcset="'+root+'assets/studio-768.webp"><img src="'+root+'assets/studio-1440.webp" alt="'+esc(t.image)+'" width="1440" height="960" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas></div>'+
-    '<figcaption hidden><button type="button" data-play="'+esc(t.demo[0])+'" data-pause="'+esc(t.demo[1])+'">'+esc(t.demo[0])+'</button><input type="range" min="0" max="100" value="0" step="1" aria-label="'+esc(t.demo[2])+'"></figcaption></figure></div></section>'+
+    '</div></div><figure class="cast-demo"><div class="demo-stage"><picture class="hero-photo"><source media="(max-width: 720px)" srcset="'+root+'assets/studio-768.webp"><img src="'+root+'assets/studio-1440.webp" alt="'+esc(t.image)+'" width="1440" height="960" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas></div></figure></div></section>'+
     '<section class="facts shell">'+facts+'</section>'+downloads(c,true)+
     '<div class="shell support-callout" id="how"><h2>'+esc(t.helpTitle)+'</h2>'+anchor('help.html',t.guide,'class="guide-link"')+'</div>';
 }

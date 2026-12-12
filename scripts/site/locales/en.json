@@ -184,11 +184,6 @@
     ]
   ],
   "routingNote": "Automatic selection uses the network exit region reported by the mirror.",
-  "demo": [
-    "Play casting demo",
-    "Pause demo",
-    "Demo position"
-  ],
   "aboutFlow": [
     "One session, two devices",
     "Sender",

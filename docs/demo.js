@@ -4,12 +4,10 @@ const figure = document.querySelector('.cast-demo');
 if (figure) {
   const image = figure.querySelector('img');
   const canvas = figure.querySelector('canvas');
-  const controls = figure.querySelector('figcaption');
-  const button = controls.querySelector('button');
-  const slider = controls.querySelector('input');
   const ctx = canvas.getContext('2d');
-  const duration = 9000;
-  let position = 0, request = 0, start = 0, running = false;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = 4200;
+  let elapsed = 0, previousTime = null, request = 0, inView = false;
 
   function polygon(points) {
     ctx.beginPath();
@@ -20,10 +18,13 @@ if (figure) {
 
   function draw() {
     const width = Math.min(1440, Math.max(1, Math.round(canvas.clientWidth * devicePixelRatio)));
-    if (canvas.width !== width) { canvas.width = width; canvas.height = Math.round(width * 2/3); }
+    const height = Math.round(width * 2/3);
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
     ctx.setTransform(canvas.width / 640,0,0,canvas.height / (640*2/3),0,0);
     ctx.clearRect(0,0,640,427);
-    if (position === 0 || !image.naturalWidth) return;
+    if (elapsed === 0 || reducedMotion.matches || !image.naturalWidth) return;
+    const position = elapsed / duration;
+    canvas.style.opacity = String(Math.min(1, elapsed / 550));
     const t = (1-Math.cos(Math.PI*position))/2;
     const scale = image.naturalWidth / 640;
     const crop = [ (235+53*t)*scale, (48+24*t)*scale, (377-62*t)*scale, (199-33*t)*scale ];
@@ -44,35 +45,33 @@ if (figure) {
     }
     ctx.restore();
   }
-  function stop() {
-    running=false;
-    cancelAnimationFrame(request);
-    button.classList.remove('playing');
-    button.textContent=button.dataset.play;
-  }
   function tick(now) {
-    position=Math.min(1,(now-start)/duration);
-    slider.value=String(Math.round(100*position));
+    request = 0;
+    if (previousTime !== null) elapsed = Math.min(duration, elapsed + now - previousTime);
+    previousTime = now;
     draw();
-    if(position<1) request=requestAnimationFrame(tick);
-    else stop();
+    if (elapsed < duration) request = requestAnimationFrame(tick);
   }
-  if (ctx) image.decode().then(()=>{
-    controls.hidden=false;
-    button.addEventListener('click',()=>{
-      if(running) { stop(); return; }
-      if(position>=1) position=0;
-      running=true;
-      button.classList.add('playing');
-      button.textContent=button.dataset.pause;
-      start=performance.now()-duration*position;
-      request=requestAnimationFrame(tick);
-    });
-    slider.addEventListener('input',()=>{
-      stop(); position=Number(slider.value)/100; draw();
-    });
+
+  function updatePlayback() {
+    cancelAnimationFrame(request);
+    previousTime = null;
+    if (reducedMotion.matches) {
+      draw();
+    } else if (inView && !document.hidden && elapsed < duration) {
+      request = requestAnimationFrame(tick);
+    } else if (elapsed === duration) {
+      draw();
+    }
+  }
+
+  if (ctx) image.decode().then(() => {
     new ResizeObserver(draw).observe(figure);
-    document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
-    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',stop);
-  }).catch(()=>{ /* The static studio photograph remains available. */ });
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updatePlayback();
+    }).observe(figure);
+    reducedMotion.addEventListener('change', updatePlayback);
+    document.addEventListener('visibilitychange', updatePlayback);
+  }).catch(() => { /* The original photograph is visible without animation. */ });
 }

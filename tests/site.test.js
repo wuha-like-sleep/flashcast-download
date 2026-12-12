@@ -31,6 +31,11 @@ test('both hosts render all translations, policies, working local links and stab
             const path=resolve(dirname(file),href.split('#')[0]);
             assert.ok((await stat(path)).isFile(),file+': '+href);
           }
+          if(page==='index') {
+            const figure=html.match(/<figure class="cast-demo">([\s\S]*?)<\/figure>/)?.[1];
+            assert.ok(figure && figure.includes('<canvas aria-hidden="true">'));
+            assert.doesNotMatch(figure,/<(?:button|input|video)\b/);
+          }
           if(page==='index'||page==='download') {
             assert.ok(html.includes(mirror?(dir?'../':'./')+'downloads/'+name:url));
             assert.doesNotMatch(html,/\.ipa|50001/);
