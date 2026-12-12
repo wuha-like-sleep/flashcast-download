@@ -6,7 +6,7 @@ if (figure) {
   const canvas = figure.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const duration = 4200;
+  const duration = 8400;
   let elapsed = 0, previousTime = null, request = 0, inView = false;
 
   function polygon(points) {
@@ -24,8 +24,8 @@ if (figure) {
     ctx.clearRect(0,0,640,427);
     if (elapsed === 0 || reducedMotion.matches || !image.naturalWidth) return;
     const position = elapsed / duration;
-    canvas.style.opacity = String(Math.min(1, elapsed / 550));
-    const t = (1-Math.cos(Math.PI*position))/2;
+    canvas.style.opacity = String(Math.min(1, elapsed / 550, (duration - elapsed) / 550));
+    const t = (1-Math.cos(2*Math.PI*position))/2;
     const scale = image.naturalWidth / 640;
     const crop = [ (235+53*t)*scale, (48+24*t)*scale, (377-62*t)*scale, (199-33*t)*scale ];
     ctx.save();
@@ -47,10 +47,10 @@ if (figure) {
   }
   function tick(now) {
     request = 0;
-    if (previousTime !== null) elapsed = Math.min(duration, elapsed + now - previousTime);
+    if (previousTime !== null) elapsed = (elapsed + now - previousTime) % duration;
     previousTime = now;
     draw();
-    if (elapsed < duration) request = requestAnimationFrame(tick);
+    request = requestAnimationFrame(tick);
   }
 
   function updatePlayback() {
@@ -58,10 +58,8 @@ if (figure) {
     previousTime = null;
     if (reducedMotion.matches) {
       draw();
-    } else if (inView && !document.hidden && elapsed < duration) {
+    } else if (inView && !document.hidden) {
       request = requestAnimationFrame(tick);
-    } else if (elapsed === duration) {
-      draw();
     }
   }
 
